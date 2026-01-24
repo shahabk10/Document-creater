@@ -225,89 +225,47 @@ credits = init_user_credits(user)
 # --- SIDEBAR WITH PAYMENT ---
 # --- SIDEBAR START ---
 with st.sidebar:
-    # 1. Animation & User Info
-    if anim_brain: st_lottie(anim_brain, height=120, key="brain_anim")
+    if anim_brain: 
+        st_lottie(anim_brain, height=120, key="brain_anim")
     
     st.markdown(f"### 👤 Dashboard")
     st.caption(f"User: {user}")
     
-    # Credits Display
     st.markdown(f"**⚡ Credits Left: `{credits}`**")
     st.progress(min(credits/10, 1.0))
-    
     st.markdown("---")
     
-    # 2. BEAUTIFUL PRICING SECTION
     st.markdown("### 💎 Top-up Credits")
     
-    # WhatsApp Link Logic
-    my_whatsapp = "923119381116" # Apna number yahan dalein
+    my_whatsapp = "923001234567" # Apna Number
     payment_msg = f"Hello! I want to buy credits for my account: {user}"
     whatsapp_url = f"https://wa.me/{my_whatsapp}?text={payment_msg.replace(' ', '%20')}"
 
-    # HTML Pricing Card
- st.markdown("""
-    <style>
-    /* 1. MAIN APP BACKGROUND */
-    .stApp {
-        background: linear-gradient(135deg, #0a192f 0%, #172a45 50%, #0a192f 100%);
-        color: white;
-    }
-    
-    /* 2. SIDEBAR KO DARK KARNE WALA JAADU 🖤 */
-    [data-testid="stSidebar"] {
-        background-color: #0a192f !important; /* Dark Blue Background */
-        border-right: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    
-    /* Sidebar ke andar har cheez ko White karo */
-    [data-testid="stSidebar"] * {
-        color: #ffffff !important;
-    }
-
-    /* 3. GLASS CARD STYLING */
-    .glass-card {
-        background: rgba(255, 255, 255, 0.08);
-        backdrop-filter: blur(20px);
-        border-radius: 20px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        padding: 35px;
-        margin-bottom: 25px;
-    }
-
-    /* 4. PRICING CARD STYLING */
-    .pricing-box {
-        background: rgba(0, 0, 0, 0.3); /* Dark box */
-        border-radius: 10px;
-        padding: 15px;
-        margin-top: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .price-row {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 8px;
-        font-size: 14px;
-        color: #e0e0e0 !important; /* Light Grey Text */
-        border-bottom: 1px dashed rgba(255,255,255,0.1);
-        padding-bottom: 4px;
-    }
-    .price-tag { 
-        color: #4facfe !important; /* Blue Price */
-        font-weight: bold; 
-    }
-    
-    /* Input Fields ko bhi Dark karo taake sidebar mein ache lagen */
-    .stTextInput > div > div > input, .stSelectbox > div > div > div {
-        background-color: rgba(255, 255, 255, 0.1) !important;
-        color: white !important;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    </style>
+    st.markdown(f"""
+    <div class="pricing-box">
+        <div class="price-row"><span>🥉 Starter (5 Cr)</span> <span class="price-tag">Rs. 150</span></div>
+        <div class="price-row"><span>🥈 Standard (20 Cr)</span> <span class="price-tag">Rs. 250</span></div>
+        <div class="price-row"><span>🥇 Gold (30 Cr)</span> <span class="price-tag">Rs. 300</span></div>
+        <div class="price-row"><span>💠 Platinum (40 Cr)</span> <span class="price-tag">Rs. 400</span></div>
+        <div class="price-row" style="color: #ffd700;"><span>👑 Ultimate (50 Cr)</span> <span class="price-tag">Rs. 500</span></div>
+    </div>
+    <br>
+    <a href="{whatsapp_url}" target="_blank" style="text-decoration: none;">
+        <button style="
+            width: 100%;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white; border: none; padding: 12px;
+            border-radius: 8px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);">
+            Buy via WhatsApp 💬
+        </button>
+    </a>
+    <div style="text-align: center; font-size: 11px; color: #aaa; margin-top: 8px;">
+        Accepting: JazzCash / EasyPaisa / Bank
+    </div>
     """, unsafe_allow_html=True)
     
     st.markdown("---")
-    
     if st.button("🚪 Logout", use_container_width=True):
         st.session_state['logged_in'] = False
         st.rerun()
@@ -380,6 +338,7 @@ with tab3:
         st.write(st.session_state['quiz_res'])
         st.download_button("📥 Download Quiz (.txt)", st.session_state['quiz_res'], "quiz.txt", type="primary")
         st.markdown("</div>", unsafe_allow_html=True)
+
 
 
 
