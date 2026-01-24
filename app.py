@@ -25,59 +25,73 @@ anim_robot = load_lottieurl("https://lottie.host/020050b1-5618-406c-824a-0e99877
 anim_brain = load_lottieurl("https://lottie.host/93386617-5755-4428-9844-3250284e3650/S9k4XN7a2v.json")
 
 # ==========================================
-# 2. NUCLEAR CSS (FORCE DARK SIDEBAR) ⚠️
+# 2. SUPER CSS (FIXING TABS & INPUTS) 🛠️
 # ==========================================
 st.markdown("""
     <style>
-    /* 1. FORCE MAIN BACKGROUND */
+    /* 1. Main Background */
     .stApp {
         background: linear-gradient(135deg, #0a192f 0%, #172a45 50%, #0a192f 100%);
         color: white;
     }
-    
-    /* 2. FORCE SIDEBAR BACKGROUND (HAR LAYER KO DARK KARO) */
+
+    /* 2. Sidebar Full Fix */
     section[data-testid="stSidebar"] {
         background-color: #0a192f !important;
         border-right: 1px solid rgba(255,255,255,0.1);
     }
-    section[data-testid="stSidebar"] > div {
-        background-color: #0a192f !important;
-    }
-    
-    /* 3. FORCE ALL TEXT TO WHITE (HAR TAG KO PAKDO) */
-    section[data-testid="stSidebar"] h1, 
-    section[data-testid="stSidebar"] h2, 
-    section[data-testid="stSidebar"] h3, 
-    section[data-testid="stSidebar"] div, 
-    section[data-testid="stSidebar"] label, 
-    section[data-testid="stSidebar"] span, 
-    section[data-testid="stSidebar"] p {
-        color: #ffffff !important;
+    section[data-testid="stSidebar"] * {
+        color: white !important; /* Sidebar text white */
     }
 
-    /* 4. PRICING BOX STYLING */
-    .pricing-box {
-        background: rgba(255, 255, 255, 0.05);
-        border-radius: 10px;
-        padding: 15px;
-        margin-top: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
+    /* 3. INPUT FIELDS & LABELS (Jahan Topic/Tone likha hai) */
+    .stTextInput > label, .stSelectbox > label, .stTextArea > label, .stSlider > label {
+        color: #ffffff !important; /* Labels White */
+        font-weight: bold;
     }
-    .price-row {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 8px;
-        font-size: 14px;
-        color: #e0e0e0 !important;
-        border-bottom: 1px dashed rgba(255,255,255,0.1);
-        padding-bottom: 4px;
+    /* Input Dabba (Box) */
+    .stTextInput > div > div > input {
+        color: white !important;
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2);
     }
-    .price-tag { 
-        color: #4facfe !important; 
-        font-weight: bold; 
+    /* Select Dropdown Box */
+    .stSelectbox > div > div > div {
+        color: white !important;
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2);
     }
-    
-    /* 5. GLASS CARD (Main Content) */
+
+    /* 4. TABS FIX (Jo Writer/Quiz nazar nahi aa raha tha) */
+    button[data-baseweb="tab"] {
+        color: rgba(255, 255, 255, 0.6) !important; /* Unselected Tab */
+        font-weight: bold;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        color: #ffffff !important; /* Selected Tab */
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        border-top: 2px solid #4facfe !important;
+    }
+
+    /* 5. LOGOUT BUTTON FIX */
+    div.stButton > button {
+        background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+        color: white !important;
+        border: none;
+        font-weight: bold;
+    }
+    /* Logout button specific (Sidebar mein) */
+    section[data-testid="stSidebar"] div.stButton > button {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white !important;
+    }
+    section[data-testid="stSidebar"] div.stButton > button:hover {
+        background: #ff4b4b !important; /* Red on hover */
+        border: none;
+    }
+
+    /* 6. GLASS CARD & PRICING */
     .glass-card {
         background: rgba(255, 255, 255, 0.08);
         backdrop-filter: blur(20px);
@@ -86,20 +100,26 @@ st.markdown("""
         padding: 35px;
         margin-bottom: 25px;
     }
-    
-    /* 6. INPUT FIELDS (Dark Background) */
-    .stTextInput > div > div > input, 
-    .stSelectbox > div > div > div, 
-    .stTextArea > div > div > textarea {
-        background-color: rgba(0, 0, 0, 0.3) !important;
-        color: white !important;
-        border: 1px solid rgba(255, 255, 255, 0.2);
+    .pricing-box {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
     }
+    .price-row {
+        display: flex; justify-content: space-between;
+        margin-bottom: 8px; font-size: 14px;
+        color: #ddd !important;
+        border-bottom: 1px dashed rgba(255,255,255,0.1);
+        padding-bottom: 4px;
+    }
+    .price-tag { color: #4facfe !important; font-weight: bold; }
     </style>
     """, unsafe_allow_html=True)
 
 # ==========================================
-# 3. BACKEND & FUNCTIONS
+# 3. BACKEND
 # ==========================================
 SUPABASE_URL = "https://qbvbuchkdjflejsyvzzr.supabase.co"
 SUPABASE_KEY = "sb_publishable_Kor1GcIZtK4bi4CyO4z0jg_z3m5aNMS"
@@ -140,7 +160,7 @@ def create_doc(text):
     return bio.getvalue()
 
 # ==========================================
-# 4. AUTH SYSTEM
+# 4. AUTH SCREEN
 # ==========================================
 if 'logged_in' not in st.session_state: st.session_state['logged_in'] = False
 
@@ -150,7 +170,7 @@ if not st.session_state['logged_in']:
         st.markdown("<br><br><div class='glass-card'>", unsafe_allow_html=True)
         col_anim, col_title = st.columns([1, 3])
         with col_anim: st.markdown("<h1>🚀</h1>", unsafe_allow_html=True)
-        with col_title: st.markdown("<h1 style='margin-top: 20px;'>Student Portal</h1>", unsafe_allow_html=True)
+        with col_title: st.markdown("<h1 style='margin-top: 20px; color: white;'>Student Portal</h1>", unsafe_allow_html=True)
         st.markdown("---")
         
         choice = st.selectbox("Select Action", ["Login", "Sign Up"])
@@ -162,12 +182,9 @@ if not st.session_state['logged_in']:
             if choice == "Sign Up":
                 try:
                     auth = supabase.auth.sign_up({
-                        "email": email, 
-                        "password": password,
-                        "options": {
-                            "data": {"full_name": email.split("@")[0]},
-                            "email_redirect_to": "https://quickassign-pro.streamlit.app/"
-                        }
+                        "email": email, "password": password,
+                        "options": {"data": {"full_name": email.split("@")[0]}, 
+                        "email_redirect_to": "https://quickassign-pro.streamlit.app/"}
                     })
                     if auth.user and not auth.session: st.success("✅ Email Sent!")
                     elif auth.user and auth.session:
@@ -186,12 +203,11 @@ if not st.session_state['logged_in']:
     st.stop()
 
 # ==========================================
-# 5. SIDEBAR & MAIN DASHBOARD
+# 5. SIDEBAR & DASHBOARD
 # ==========================================
 user = st.session_state['user_email']
 credits = init_user_credits(user)
 
-# --- SIDEBAR START (WITH LOGO & PRICING) ---
 with st.sidebar:
     if anim_brain: st_lottie(anim_brain, height=120, key="brain_anim")
     
@@ -202,11 +218,10 @@ with st.sidebar:
     st.progress(min(credits/10, 1.0))
     st.markdown("---")
     
-    # PRICING TABLE
+    # Pricing
     st.markdown("### 💎 Top-up Credits")
-    
     my_whatsapp = "923119381116"
-    payment_msg = f"Hello! I want to buy credits for: {user}"
+    payment_msg = f"Hello! Buy credits for: {user}"
     whatsapp_url = f"https://wa.me/{my_whatsapp}?text={payment_msg.replace(' ', '%20')}"
 
     st.markdown(f"""
@@ -219,18 +234,10 @@ with st.sidebar:
     </div>
     <br>
     <a href="{whatsapp_url}" target="_blank" style="text-decoration: none;">
-        <button style="
-            width: 100%;
-            background: linear-gradient(45deg, #25D366, #128C7E);
-            color: white; border: none; padding: 12px;
-            border-radius: 8px; font-weight: bold; cursor: pointer;
-            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);">
+        <button style="width: 100%; background: #25D366; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold;">
             Buy via WhatsApp 💬
         </button>
     </a>
-    <div style="text-align: center; font-size: 11px; color: #aaa; margin-top: 8px;">
-        Accepting: JazzCash / EasyPaisa
-    </div>
     """, unsafe_allow_html=True)
     
     st.markdown("---")
@@ -240,15 +247,17 @@ with st.sidebar:
 
 # --- MAIN TABS ---
 st.title("🎓 QuickAssign Ultimate")
-if credits <= 0: st.error("⚠️ No Credits! Buy more from sidebar."); st.stop()
+if credits <= 0: st.error("⚠️ No Credits!"); st.stop()
 
 tab1, tab2, tab3 = st.tabs(["📝 Writer", "🤖 Humanizer", "❓ Quiz"])
 
 with tab1:
     st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
     c1, c2 = st.columns(2)
-    with c1: topic = st.text_input("Topic")
+    # Labels ab White honge CSS ki wajah se
+    with c1: topic = st.text_input("Essay Topic", placeholder="e.g. AI Future")
     with c2: tone = st.selectbox("Tone", ["Academic", "Simple"])
+    
     if st.button("Generate Essay (1 Cr)", key="btn_essay", use_container_width=True):
         if deduct_credit(user):
             with st.spinner("Writing..."):
