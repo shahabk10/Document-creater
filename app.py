@@ -145,50 +145,77 @@ def create_doc(text):
 # ==========================================
 # 5. AUTH SYSTEM (LOGIN PAGE)
 # ==========================================
+# ==========================================
+# 5. AUTH SYSTEM (SECURE EMAIL VERIFICATION)
+# ==========================================
 if 'logged_in' not in st.session_state: st.session_state['logged_in'] = False
 
 if not st.session_state['logged_in']:
-    # Layout ko center karne ke liye columns
     c1, c2, c3 = st.columns([1, 2, 1])
     with c2:
-        st.markdown("<br><br>", unsafe_allow_html=True) # Thoda neechay layen
-        # Glass Card Start
+        st.markdown("<br><br>", unsafe_allow_html=True)
         st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
         
-        # Title aur Animation aik sath
+        # Logo/Animation Area
         col_anim, col_title = st.columns([1, 3])
         with col_anim:
-           st.markdown("<h1 style='text-align: center;'>🚀</h1>", unsafe_allow_html=True)
+             st.markdown("<h1 style='text-align: center;'>🚀</h1>", unsafe_allow_html=True)
         with col_title:
              st.markdown("<h1 style='margin-top: 20px;'>Student Portal</h1>", unsafe_allow_html=True)
         
-        st.markdown("---") # Divider line
+        st.markdown("---")
         
         choice = st.selectbox("Select Action", ["Login", "Sign Up"])
-        email = st.text_input("Email Address", placeholder="student@university.com")
+        email = st.text_input("Email Address", placeholder="real-email@gmail.com")
         password = st.text_input("Password", type="password", placeholder="••••••••")
         
         st.markdown("<br>", unsafe_allow_html=True)
-        if st.button("🚀 Enter Dashboard", use_container_width=True):
+        
+        if st.button("🚀 Proceed", use_container_width=True):
             if choice == "Sign Up":
                 try:
-                    auth = supabase.auth.sign_up({"email": email, "password": password})
-                    if auth.user: 
-                        st.success("✅ Account Created! Please Login.")
+                    # Supabase ab Verification Email bhejega
+                    auth = supabase.auth.sign_up({
+                        "email": email, 
+                        "password": password,
+                        "options": {
+                            "data": {"full_name": email.split("@")[0]},
+                            "email_redirect_to": "https://quickassign-saas.streamlit.app" # Apna Link lagana
+                        }
+                    })
+                    
+                    # Agar user object mila, lekin session nahi (matlab unverified)
+                    if auth.user and not auth.session:
+                        st.success("✅ Confirmation Email Sent! Please check your inbox and click the link to activate your account.")
+                        st.info("Tip: Check Spam folder if not found.")
+                        # Hum yahan Credits initialize nahi karenge, Login par karenge
+                    
+                    # Agar session mil gaya (matlab verification OFF hai)
+                    elif auth.user and auth.session:
+                        st.success("Account Created! You can Login now.")
                         init_user_credits(email)
-                except Exception as e: st.error(str(e))
-            else:
+                        
+                except Exception as e:
+                    st.error(f"Error: {e}")
+            
+            elif choice == "Login":
                 try:
                     auth = supabase.auth.sign_in_with_password({"email": email, "password": password})
+                    
                     if auth.user:
+                        # Login Successful
                         st.session_state['logged_in'] = True
                         st.session_state['user_email'] = email
+                        
+                        # Credits yahan check/create karo
+                        init_user_credits(email)
                         st.rerun()
-                except: st.error("❌ Invalid Email or Password")
+                        
+                except Exception as e:
+                    st.error("❌ Login Failed! Either email is not verified or password is wrong.")
         
-        st.markdown("</div>", unsafe_allow_html=True) # Glass Card End
+        st.markdown("</div>", unsafe_allow_html=True)
     st.stop()
-
 # ==========================================
 # 6. MAIN DASHBOARD
 # ==========================================
@@ -281,4 +308,5 @@ with tab3:
         st.write(st.session_state['quiz_res'])
         st.download_button("📥 Download Quiz (.txt)", st.session_state['quiz_res'], "quiz.txt", type="primary")
         st.markdown("</div>", unsafe_allow_html=True)
+
 
