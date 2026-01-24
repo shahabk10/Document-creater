@@ -246,7 +246,7 @@ with st.sidebar:
     <a href="{whatsapp_url}" target="_blank">
         <button style="
             width: 100%;
-            background-color: #25D366;
+            background-color: #25D356;
             color: white;
             border: none;
             padding: 10px;
@@ -348,6 +348,7 @@ with tab3:
         st.write(st.session_state['quiz_res'])
         st.download_button("📥 Download Quiz (.txt)", st.session_state['quiz_res'], "quiz.txt", type="primary")
         st.markdown("</div>", unsafe_allow_html=True)
+
 
 
 
