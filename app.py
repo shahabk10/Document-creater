@@ -31,22 +31,32 @@ anim_write = load_lottieurl("https://lottie.host/6e088720-6d87-4d8e-a226-f7f3299
 # 2. CSS STYLING
 # ==========================================
 st.markdown("""
-    <style>
-    .stApp {
-        background: linear-gradient(135deg, #0f0c36, #302b22, #24232e);
-        color: white;
-    }
-    .glass-card {
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(10px);
-        border-radius: 15px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 25px;
-        margin-bottom: 20px;
-    }
-    h1, h2, h3 { color: white !important; }
-    .stTextInput > div > div > input { color: white; }
-    </style>
+  <style>
+/* 1. Background: Deep Space Purple Gradient */
+.stApp {
+    background: linear-gradient(135deg, #141E30 0%, #243B55 100%);
+    color: white;
+}
+
+/* 2. Glass Card: Thoda blue tint ke sath */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+/* 3. Button: Neon Pink to Orange Gradient */
+.stButton>button {
+    background: linear-gradient(45deg, #FF416C, #FF4B2B);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+}
+</style>
     """, unsafe_allow_html=True)
 
 # ==========================================
@@ -209,4 +219,5 @@ with tab3:
     if 'quiz_res' in st.session_state:
         st.write(st.session_state['quiz_res'])
         st.download_button("Download Quiz", st.session_state['quiz_res'], "quiz.txt")
+
 
