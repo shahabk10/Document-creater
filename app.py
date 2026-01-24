@@ -25,7 +25,7 @@ anim_robot = load_lottieurl("https://lottie.host/020050b1-5618-406c-824a-0e99877
 anim_brain = load_lottieurl("https://lottie.host/93386617-5755-4428-9844-3250284e3650/S9k4XN7a2v.json")
 
 # ==========================================
-# 2. SUPER CSS (FIXING TABS & INPUTS) 🛠️
+# 2. BLACK BOX CSS FIX 🖤
 # ==========================================
 st.markdown("""
     <style>
@@ -41,59 +41,59 @@ st.markdown("""
         border-right: 1px solid rgba(255,255,255,0.1);
     }
     section[data-testid="stSidebar"] * {
-        color: white !important; /* Sidebar text white */
+        color: white !important;
     }
 
-    /* 3. INPUT FIELDS & LABELS (Jahan Topic/Tone likha hai) */
-    .stTextInput > label, .stSelectbox > label, .stTextArea > label, .stSlider > label {
-        color: #ffffff !important; /* Labels White */
+    /* 3. INPUT BOXES KO BLACK KARO (ZABARDASTI) 🖤 */
+    /* Text Input Boxes */
+    .stTextInput input {
+        background-color: #000000 !important; /* Pura Black */
+        color: #ffffff !important; /* Text White */
+        border: 1px solid #444 !important;
+    }
+    /* Password Boxes */
+    input[type="password"] {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+    }
+    /* Text Area (Bada Dabba) */
+    .stTextArea textarea {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+        border: 1px solid #444 !important;
+    }
+    /* Select Dropdown (Tone/Option) */
+    .stSelectbox div[data-baseweb="select"] > div {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+        border: 1px solid #444 !important;
+    }
+    
+    /* Labels (Upar jo likha hota hai: Email, Password) */
+    label, .stTextInput > label, .stSelectbox > label, .stTextArea > label {
+        color: #ffffff !important;
         font-weight: bold;
     }
-    /* Input Dabba (Box) */
-    .stTextInput > div > div > input {
-        color: white !important;
-        background-color: rgba(255, 255, 255, 0.1) !important;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    /* Select Dropdown Box */
-    .stSelectbox > div > div > div {
-        color: white !important;
-        background-color: rgba(255, 255, 255, 0.1) !important;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-    }
 
-    /* 4. TABS FIX (Jo Writer/Quiz nazar nahi aa raha tha) */
+    /* 4. LOGOUT BUTTON FIX (Sidebar wala) */
+    section[data-testid="stSidebar"] button {
+        background-color: #1e3a8a !important; /* Dark Blue Button */
+        color: white !important;
+        border: 1px solid white !important;
+    }
+    
+    /* 5. TABS FIX */
     button[data-baseweb="tab"] {
-        color: rgba(255, 255, 255, 0.6) !important; /* Unselected Tab */
-        font-weight: bold;
+        color: rgba(255, 255, 255, 0.7) !important;
     }
     button[data-baseweb="tab"][aria-selected="true"] {
-        color: #ffffff !important; /* Selected Tab */
-        background-color: rgba(255, 255, 255, 0.1) !important;
-        border-top: 2px solid #4facfe !important;
-    }
-
-    /* 5. LOGOUT BUTTON FIX */
-    div.stButton > button {
-        background: linear-gradient(45deg, #00d2ff, #3a7bd5);
-        color: white !important;
-        border: none;
-        font-weight: bold;
-    }
-    /* Logout button specific (Sidebar mein) */
-    section[data-testid="stSidebar"] div.stButton > button {
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: white !important;
-    }
-    section[data-testid="stSidebar"] div.stButton > button:hover {
-        background: #ff4b4b !important; /* Red on hover */
-        border: none;
+        color: #ffffff !important;
+        border-top: 3px solid #4facfe !important;
     }
 
     /* 6. GLASS CARD & PRICING */
     .glass-card {
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.05);
         backdrop-filter: blur(20px);
         border-radius: 20px;
         border: 1px solid rgba(255, 255, 255, 0.2);
@@ -101,7 +101,7 @@ st.markdown("""
         margin-bottom: 25px;
     }
     .pricing-box {
-        background: rgba(255, 255, 255, 0.05);
+        background: rgba(0, 0, 0, 0.5); /* Black transparent */
         border-radius: 10px;
         padding: 15px;
         margin-top: 10px;
@@ -119,7 +119,7 @@ st.markdown("""
     """, unsafe_allow_html=True)
 
 # ==========================================
-# 3. BACKEND
+# 3. BACKEND SETUP
 # ==========================================
 SUPABASE_URL = "https://qbvbuchkdjflejsyvzzr.supabase.co"
 SUPABASE_KEY = "sb_publishable_Kor1GcIZtK4bi4CyO4z0jg_z3m5aNMS"
@@ -184,7 +184,7 @@ if not st.session_state['logged_in']:
                     auth = supabase.auth.sign_up({
                         "email": email, "password": password,
                         "options": {"data": {"full_name": email.split("@")[0]}, 
-                        "email_redirect_to": "https://quickassign-pro.streamlit.app/"}
+                        "email_redirect_to": "https://assignment-ai-saas-zi7lxdczoqjgbnbhdqcgjy.streamlit.app/"}
                     })
                     if auth.user and not auth.session: st.success("✅ Email Sent!")
                     elif auth.user and auth.session:
@@ -220,7 +220,7 @@ with st.sidebar:
     
     # Pricing
     st.markdown("### 💎 Top-up Credits")
-    my_whatsapp = "923119381116"
+    my_whatsapp = "923001234567"
     payment_msg = f"Hello! Buy credits for: {user}"
     whatsapp_url = f"https://wa.me/{my_whatsapp}?text={payment_msg.replace(' ', '%20')}"
 
@@ -254,7 +254,6 @@ tab1, tab2, tab3 = st.tabs(["📝 Writer", "🤖 Humanizer", "❓ Quiz"])
 with tab1:
     st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
     c1, c2 = st.columns(2)
-    # Labels ab White honge CSS ki wajah se
     with c1: topic = st.text_input("Essay Topic", placeholder="e.g. AI Future")
     with c2: tone = st.selectbox("Tone", ["Academic", "Simple"])
     
