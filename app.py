@@ -9,7 +9,7 @@ from streamlit_lottie import st_lottie
 from io import BytesIO
 
 # ==========================================
-# 1. PAGE CONFIG & ASSETS
+# 1. PAGE CONFIG
 # ==========================================
 st.set_page_config(page_title="QuickAssign Ultimate", page_icon="🎓", layout="wide")
 
@@ -20,98 +20,95 @@ def load_lottieurl(url):
         return r.json()
     except: return None
 
-# High-Quality Animations Load Karna
+# Animations
 anim_robot = load_lottieurl("https://lottie.host/020050b1-5618-406c-824a-0e998774775d/zR72s0H6rM.json")
 anim_brain = load_lottieurl("https://lottie.host/93386617-5755-4428-9844-3250284e3650/S9k4XN7a2v.json")
-anim_write = load_lottieurl("https://lottie.host/6e088720-6d87-4d8e-a226-f7f3299292d5/yI0Oml4Jk9.json")
 
 # ==========================================
-# 2. ULTRA-MODERN CSS STYLING (THE MAGIC!)
+# 2. NUCLEAR CSS (FORCE DARK SIDEBAR) ⚠️
 # ==========================================
 st.markdown("""
     <style>
-    /* 1. MAIN BACKGROUND: Deep Cyber Blue Gradient */
+    /* 1. FORCE MAIN BACKGROUND */
     .stApp {
         background: linear-gradient(135deg, #0a192f 0%, #172a45 50%, #0a192f 100%);
         color: white;
     }
     
-    /* 2. TEXT COLOR FIX: Force everything to White */
-    h1, h2, h3, p, label, .stSelectbox label, .stTextInput label, .stSlider label {
+    /* 2. FORCE SIDEBAR BACKGROUND (HAR LAYER KO DARK KARO) */
+    section[data-testid="stSidebar"] {
+        background-color: #0a192f !important;
+        border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    section[data-testid="stSidebar"] > div {
+        background-color: #0a192f !important;
+    }
+    
+    /* 3. FORCE ALL TEXT TO WHITE (HAR TAG KO PAKDO) */
+    section[data-testid="stSidebar"] h1, 
+    section[data-testid="stSidebar"] h2, 
+    section[data-testid="stSidebar"] h3, 
+    section[data-testid="stSidebar"] div, 
+    section[data-testid="stSidebar"] label, 
+    section[data-testid="stSidebar"] span, 
+    section[data-testid="stSidebar"] p {
         color: #ffffff !important;
-        font-family: 'sans-serif';
     }
 
-    /* 3. PRO GLASS CARD: Asli Sheeshalook */
+    /* 4. PRICING BOX STYLING */
+    .pricing-box {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .price-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: #e0e0e0 !important;
+        border-bottom: 1px dashed rgba(255,255,255,0.1);
+        padding-bottom: 4px;
+    }
+    .price-tag { 
+        color: #4facfe !important; 
+        font-weight: bold; 
+    }
+    
+    /* 5. GLASS CARD (Main Content) */
     .glass-card {
-        background: rgba(255, 255, 255, 0.08); /* Thoda sa safed tint */
-        backdrop-filter: blur(20px); /* Zayada dhundla */
-        -webkit-backdrop-filter: blur(20px);
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px);
         border-radius: 20px;
-        border: 1px solid rgba(255, 255, 255, 0.2); /* Chamakdar border */
+        border: 1px solid rgba(255, 255, 255, 0.2);
         padding: 35px;
         margin-bottom: 25px;
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); /* Gehra saaya */
     }
-
-    /* 4. INPUT FIELDS STYLING: Dark & Modern */
-    .stTextInput > div > div > input, .stSelectbox > div > div > div {
-        background-color: rgba(0, 0, 0, 0.3) !important; /* Dark transparent background */
+    
+    /* 6. INPUT FIELDS (Dark Background) */
+    .stTextInput > div > div > input, 
+    .stSelectbox > div > div > div, 
+    .stTextArea > div > div > textarea {
+        background-color: rgba(0, 0, 0, 0.3) !important;
         color: white !important;
-        border: 1px solid rgba(255, 255, 255, 0.3) !important;
-        border-radius: 10px;
-    }
-    /* Input par click karne par glow kare */
-    .stTextInput > div > div > input:focus {
-        border-color: #4facfe !important;
-        box-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
-    }
-
-    /* 5. BUTTONS: Cyber Blue Gradient with Glow */
-    .stButton > button {
-        background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
-        color: white;
-        font-weight: bold;
-        border: none;
-        border-radius: 12px;
-        padding: 12px 24px;
-        box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4); /* Glowing shadow */
-        transition: all 0.3s ease;
-    }
-    .stButton > button:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(79, 172, 254, 0.6);
-    }
-
-    /* Tabs Styling */
-    .stTabs [data-baseweb="tab-list"] { gap: 10px; }
-    .stTabs [data-baseweb="tab"] {
-        background-color: rgba(255,255,255,0.05);
-        border-radius: 10px; color: white; border: 1px solid rgba(255,255,255,0.1);
-    }
-    .stTabs [aria-selected="true"] {
-        background: linear-gradient(to right, #4facfe, #00f2fe) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2);
     }
     </style>
     """, unsafe_allow_html=True)
 
 # ==========================================
-# 3. BACKEND SETUP
+# 3. BACKEND & FUNCTIONS
 # ==========================================
 SUPABASE_URL = "https://qbvbuchkdjflejsyvzzr.supabase.co"
 SUPABASE_KEY = "sb_publishable_Kor1GcIZtK4bi4CyO4z0jg_z3m5aNMS"
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
-try:
-    API_KEY = st.secrets["GOOGLE_API_KEY"]
-except:
-    API_KEY = "YAHAN_APNI_KEY_DALO" # Local testing
-
+try: API_KEY = st.secrets["GOOGLE_API_KEY"]
+except: API_KEY = "YAHAN_KEY_DALO" 
 genai.configure(api_key=API_KEY)
 
-# ==========================================
-# 4. FUNCTIONS
-# ==========================================
 def init_user_credits(email):
     try:
         data = supabase.table("user_credits").select("*").eq("email", email).execute()
@@ -143,111 +140,75 @@ def create_doc(text):
     return bio.getvalue()
 
 # ==========================================
-# 5. AUTH SYSTEM (LOGIN PAGE)
-# ==========================================
-# ==========================================
-# 5. AUTH SYSTEM (SECURE EMAIL VERIFICATION)
+# 4. AUTH SYSTEM
 # ==========================================
 if 'logged_in' not in st.session_state: st.session_state['logged_in'] = False
 
 if not st.session_state['logged_in']:
     c1, c2, c3 = st.columns([1, 2, 1])
     with c2:
-        st.markdown("<br><br>", unsafe_allow_html=True)
-        st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
-        
-        # Logo/Animation Area
+        st.markdown("<br><br><div class='glass-card'>", unsafe_allow_html=True)
         col_anim, col_title = st.columns([1, 3])
-        with col_anim:
-             st.markdown("<h1 style='text-align: center;'>🚀</h1>", unsafe_allow_html=True)
-        with col_title:
-             st.markdown("<h1 style='margin-top: 20px;'>Student Portal</h1>", unsafe_allow_html=True)
-        
+        with col_anim: st.markdown("<h1>🚀</h1>", unsafe_allow_html=True)
+        with col_title: st.markdown("<h1 style='margin-top: 20px;'>Student Portal</h1>", unsafe_allow_html=True)
         st.markdown("---")
         
         choice = st.selectbox("Select Action", ["Login", "Sign Up"])
-        email = st.text_input("Email Address", placeholder="real-email@gmail.com")
-        password = st.text_input("Password", type="password", placeholder="••••••••")
+        email = st.text_input("Email", placeholder="student@email.com")
+        password = st.text_input("Password", type="password")
         
         st.markdown("<br>", unsafe_allow_html=True)
-        
         if st.button("🚀 Proceed", use_container_width=True):
             if choice == "Sign Up":
                 try:
-                    # Supabase ab Verification Email bhejega
                     auth = supabase.auth.sign_up({
                         "email": email, 
                         "password": password,
                         "options": {
                             "data": {"full_name": email.split("@")[0]},
-                            "email_redirect_to": "https://assignment-ai-saas-zi7lxdczoqjgbnbhdqcgjy.streamlit.app/" # Apna Link lagana
+                            "email_redirect_to": "https://quickassign-pro.streamlit.app/"
                         }
                     })
-                    
-                    # Agar user object mila, lekin session nahi (matlab unverified)
-                    if auth.user and not auth.session:
-                        st.success("✅ Confirmation Email Sent! Please check your inbox and click the link to activate your account.")
-                        st.info("Tip: Check Spam folder if not found.")
-                        # Hum yahan Credits initialize nahi karenge, Login par karenge
-                    
-                    # Agar session mil gaya (matlab verification OFF hai)
+                    if auth.user and not auth.session: st.success("✅ Email Sent!")
                     elif auth.user and auth.session:
-                        st.success("Account Created! You can Login now.")
-                        init_user_credits(email)
-                        
-                except Exception as e:
-                    st.error(f"Error: {e}")
-            
+                        st.success("Created! Login now.")
+                        init_user_credits(email)     
+                except Exception as e: st.error(str(e))
             elif choice == "Login":
                 try:
                     auth = supabase.auth.sign_in_with_password({"email": email, "password": password})
-                    
                     if auth.user:
-                        # Login Successful
                         st.session_state['logged_in'] = True
                         st.session_state['user_email'] = email
-                        
-                        # Credits yahan check/create karo
-                        init_user_credits(email)
-                        st.rerun()
-                        
-                except Exception as e:
-                    st.error("❌ Login Failed! Either email is not verified or password is wrong.")
-        
+                        st.rerun()    
+                except: st.error("❌ Login Failed!")
         st.markdown("</div>", unsafe_allow_html=True)
     st.stop()
+
 # ==========================================
-# 6. MAIN DASHBOARD
+# 5. SIDEBAR & MAIN DASHBOARD
 # ==========================================
 user = st.session_state['user_email']
 credits = init_user_credits(user)
 
-# --- SIDEBAR WITH PAYMENT ---
-# --- SIDEBAR START ---
-# --- SIDEBAR START ---
+# --- SIDEBAR START (WITH LOGO & PRICING) ---
 with st.sidebar:
-    # 1. Animation & User Info
-    if anim_brain: 
-        st_lottie(anim_brain, height=120, key="brain_anim")
+    if anim_brain: st_lottie(anim_brain, height=120, key="brain_anim")
     
-    st.markdown(f"### 👤 Dashboard")
+    st.markdown("### 👤 Dashboard")
     st.caption(f"User: {user}")
     
-    # Credits Display
-    st.markdown(f"**⚡ Credits Left: `{credits}`**")
+    st.markdown(f"**⚡ Credits: `{credits}`**")
     st.progress(min(credits/10, 1.0))
-    
     st.markdown("---")
     
-    # 2. PRICING SECTION
+    # PRICING TABLE
     st.markdown("### 💎 Top-up Credits")
     
-    # WhatsApp Logic
-    my_whatsapp = "923001234567" # Apna Number yahan dalein
-    payment_msg = f"Hello! I want to buy credits for my account: {user}"
+    my_whatsapp = "923119381116"
+    payment_msg = f"Hello! I want to buy credits for: {user}"
     whatsapp_url = f"https://wa.me/{my_whatsapp}?text={payment_msg.replace(' ', '%20')}"
 
-    # HTML Pricing Table
     st.markdown(f"""
     <div class="pricing-box">
         <div class="price-row"><span>🥉 Starter (5 Cr)</span> <span class="price-tag">Rs. 150</span></div>
@@ -261,106 +222,65 @@ with st.sidebar:
         <button style="
             width: 100%;
             background: linear-gradient(45deg, #25D366, #128C7E);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
-            transition: transform 0.2s;
-            ">
+            color: white; border: none; padding: 12px;
+            border-radius: 8px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);">
             Buy via WhatsApp 💬
         </button>
     </a>
     <div style="text-align: center; font-size: 11px; color: #aaa; margin-top: 8px;">
-        Accepting: JazzCash / EasyPaisa / Bank
+        Accepting: JazzCash / EasyPaisa
     </div>
     """, unsafe_allow_html=True)
     
     st.markdown("---")
-    
     if st.button("🚪 Logout", use_container_width=True):
         st.session_state['logged_in'] = False
         st.rerun()
-# Modern Tabs
-tab1, tab2, tab3 = st.tabs(["📝 Assignment Writer", "🤖 AI Humanizer", "❓ Quiz Generator"])
 
-# --- TAB 1: Assignment ---
+# --- MAIN TABS ---
+st.title("🎓 QuickAssign Ultimate")
+if credits <= 0: st.error("⚠️ No Credits! Buy more from sidebar."); st.stop()
+
+tab1, tab2, tab3 = st.tabs(["📝 Writer", "🤖 Humanizer", "❓ Quiz"])
+
 with tab1:
     st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
-    col1, col2 = st.columns(2)
-    with col1: topic = st.text_input("📚 Essay Topic", placeholder="e.g. The Future of AI")
-    with col2: tone = st.selectbox("🗣️ Tone", ["Academic", "Simple English", "Professional", "Persuasive"])
-    
-    st.markdown("<br>", unsafe_allow_html=True)
-    if st.button("✨ Generate Essay (1 Credit)", key="btn_essay", use_container_width=True):
+    c1, c2 = st.columns(2)
+    with c1: topic = st.text_input("Topic")
+    with c2: tone = st.selectbox("Tone", ["Academic", "Simple"])
+    if st.button("Generate Essay (1 Cr)", key="btn_essay", use_container_width=True):
         if deduct_credit(user):
-            with st.spinner("🤖 AI is writing your essay..."):
-                prompt = f"Write a {tone} essay on '{topic}'. Include an Introduction, Body Paragraphs with headings, a Conclusion, and a References section. Do not use emojis."
-                res = generate_ai_content(prompt)
-                st.session_state['essay_res'] = res
+            with st.spinner("Writing..."):
+                st.session_state['res_essay'] = generate_ai_content(f"Write a {tone} essay on {topic}")
                 st.rerun()
+    if 'res_essay' in st.session_state:
+        st.write(st.session_state['res_essay'])
+        st.download_button("Download", create_doc(st.session_state['res_essay']), "essay.docx")
     st.markdown("</div>", unsafe_allow_html=True)
-    
-    if 'essay_res' in st.session_state:
-        st.markdown("<div class='glass-card'><h3>📄 Final Draft</h3>", unsafe_allow_html=True)
-        st.write(st.session_state['essay_res'])
-        st.markdown("</div>", unsafe_allow_html=True)
-        st.download_button("💾 Download MS Word (.docx)", create_doc(st.session_state['essay_res']), "essay.docx", type="primary")
 
-# --- TAB 2: Humanizer ---
 with tab2:
     st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
-    st.info("💡 Paste robotic/ChatGPT text here, and we'll rewrite it to sound natural and human-like.")
-    raw = st.text_area("Paste Text Here", height=200)
-    
-    st.markdown("<br>", unsafe_allow_html=True)
-    if st.button("🧬 Humanize Text (1 Credit)", key="btn_human", use_container_width=True):
+    raw = st.text_area("Paste Text")
+    if st.button("Humanize (1 Cr)", key="btn_hum", use_container_width=True):
         if raw and deduct_credit(user):
-            with st.spinner("🧠 Rewriting naturally..."):
-                res = generate_ai_content(f"Rewrite the following text to sound natural, like a human student wrote it. Vary sentence structure, add natural flow, and avoid robotic jargon:\n\n{raw}")
-                st.session_state['human_res'] = res
+            with st.spinner("Rewriting..."):
+                st.session_state['res_hum'] = generate_ai_content(f"Rewrite naturally:\n{raw}")
                 st.rerun()
+    if 'res_hum' in st.session_state: st.write(st.session_state['res_hum'])
     st.markdown("</div>", unsafe_allow_html=True)
-    
-    if 'human_res' in st.session_state:
-         st.markdown("<div class='glass-card'><h3>✅ Humanized Output</h3>", unsafe_allow_html=True)
-         st.write(st.session_state['human_res'])
-         st.markdown("</div>", unsafe_allow_html=True)
 
-# --- TAB 3: Quiz ---
 with tab3:
     st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
-    st.subheader("❓ Exam Prep Quiz")
     c1, c2 = st.columns([2,1])
-    with c1: q_topic = st.text_input("📖 Subject/Topic", placeholder="e.g. Biology - Cell Structure")
-    with c2: num = st.slider("🔢 Number of MCQs", 5, 50, 20)
-    
-    st.markdown("<br>", unsafe_allow_html=True)
-    if st.button("🚀 Generate Quiz (1 Credit)", key="btn_quiz", use_container_width=True):
-        if q_topic and deduct_credit(user):
-            with st.spinner(f"Generating {num} MCQs..."):
-                prompt = f"Create exactly {num} Multiple Choice Questions (MCQs) on '{q_topic}'. Format clearly with 4 options (A,B,C,D). Provide the Answer Key at the very end."
-                res = generate_ai_content(prompt)
-                st.session_state['quiz_res'] = res
+    with c1: q_top = st.text_input("Quiz Topic")
+    with c2: num = st.slider("MCQs", 5, 50, 20)
+    if st.button("Generate Quiz (1 Cr)", key="btn_quiz", use_container_width=True):
+        if q_top and deduct_credit(user):
+            with st.spinner("Creating..."):
+                st.session_state['res_quiz'] = generate_ai_content(f"Create {num} MCQs on {q_top} with Answer Key.")
                 st.rerun()
+    if 'res_quiz' in st.session_state:
+        st.write(st.session_state['res_quiz'])
+        st.download_button("Download", st.session_state['res_quiz'], "quiz.txt")
     st.markdown("</div>", unsafe_allow_html=True)
-    
-    if 'quiz_res' in st.session_state:
-        st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
-        st.write(st.session_state['quiz_res'])
-        st.download_button("📥 Download Quiz (.txt)", st.session_state['quiz_res'], "quiz.txt", type="primary")
-        st.markdown("</div>", unsafe_allow_html=True)
-
-
-
-
-
-
-
-
-
-
-
-
