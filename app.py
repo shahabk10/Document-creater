@@ -16,16 +16,19 @@ st.set_page_config(page_title="QuickAssign Ultimate", page_icon="🎓", layout="
 def load_lottieurl(url):
     try:
         r = requests.get(url)
-        return r.json() if r.status_code == 200 else None
-    except: return None
+        if r.status_code != 200:
+            return None
+        return r.json()
+    except:
+        return None
 
-# Animations
+# Animations Load Karna (Ab agar fail hua to app crash nahi hogi)
 anim_robot = load_lottieurl("https://lottie.host/020050b1-5618-406c-824a-0e998774775d/zR72s0H6rM.json")
 anim_brain = load_lottieurl("https://lottie.host/93386617-5755-4428-9844-3250284e3650/S9k4XN7a2v.json")
 anim_write = load_lottieurl("https://lottie.host/6e088720-6d87-4d8e-a226-f7f3299292d5/yI0Oml4Jk9.json")
 
 # ==========================================
-# 2. FUTURISTIC CSS (Glassmorphism)
+# 2. CSS STYLING
 # ==========================================
 st.markdown("""
     <style>
@@ -40,22 +43,9 @@ st.markdown("""
         border: 1px solid rgba(255, 255, 255, 0.1);
         padding: 25px;
         margin-bottom: 20px;
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-    }
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 10px;
-    }
-    .stTabs [data-baseweb="tab"] {
-        background-color: rgba(255,255,255,0.1);
-        border-radius: 10px;
-        color: white;
-        padding: 10px 20px;
-    }
-    .stTabs [aria-selected="true"] {
-        background-color: #FE6B8B !important;
-        color: white !important;
     }
     h1, h2, h3 { color: white !important; }
+    .stTextInput > div > div > input { color: white; }
     </style>
     """, unsafe_allow_html=True)
 
@@ -69,7 +59,7 @@ supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 try:
     API_KEY = st.secrets["GOOGLE_API_KEY"]
 except:
-    API_KEY = "YAHAN_APNI_AIZA_KEY_DALO" # Local ke liye
+    API_KEY = "YAHAN_APNI_KEY_DALO" # Local testing
 
 genai.configure(api_key=API_KEY)
 
@@ -80,7 +70,7 @@ def init_user_credits(email):
     try:
         data = supabase.table("user_credits").select("*").eq("email", email).execute()
         if len(data.data) == 0:
-            supabase.table("user_credits").insert({"email": email, "credits": 5}).execute() # New user gets 5
+            supabase.table("user_credits").insert({"email": email, "credits": 5}).execute()
             return 5
         return data.data[0]['credits']
     except: return 0
@@ -107,13 +97,20 @@ def create_doc(text):
     return bio.getvalue()
 
 # ==========================================
-# 5. AUTH SYSTEM
+# 5. AUTH SYSTEM (FIXED ERROR HERE)
 # ==========================================
 if 'logged_in' not in st.session_state: st.session_state['logged_in'] = False
 
 if not st.session_state['logged_in']:
     c1, c2 = st.columns([1,1])
-    with c1: st_lottie(anim_robot, height=350)
+    
+    # --- YAHAN FIX KIYA HAI ---
+    with c1: 
+        if anim_robot:
+            st_lottie(anim_robot, height=350, key="login_anim")
+        else:
+            st.markdown("## 🤖") # Fallback agar animation na chale
+            
     with c2:
         st.markdown("<br><div class='glass-card'><h2>🚀 Student Portal</h2>", unsafe_allow_html=True)
         choice = st.selectbox("Action", ["Login", "Sign Up"])
@@ -139,16 +136,17 @@ if not st.session_state['logged_in']:
     st.stop()
 
 # ==========================================
-# 6. MAIN APP (WITH TABS)
+# 6. MAIN APP
 # ==========================================
 user = st.session_state['user_email']
 credits = init_user_credits(user)
 
 with st.sidebar:
-    st_lottie(anim_brain, height=100)
+    if anim_brain:
+        st_lottie(anim_brain, height=100, key="brain_anim")
     st.markdown(f"### 👤 {user}")
     st.markdown(f"**Credits:** `{credits}`")
-    st.progress(credits/10)
+    st.progress(min(credits/10, 1.0))
     if st.button("Logout"):
         st.session_state['logged_in'] = False
         st.rerun()
@@ -159,95 +157,55 @@ if credits <= 0:
     st.error("⚠️ No credits left! Please upgrade.")
     st.stop()
 
-# TABS FOR FEATURES
 tab1, tab2, tab3 = st.tabs(["📝 Assignment Writer", "🤖 AI Humanizer", "❓ Quiz Generator"])
 
-# --- TAB 1: ASSIGNMENT WRITER ---
+# --- TAB 1 ---
 with tab1:
     st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
     col1, col2 = st.columns(2)
-    with col1: topic = st.text_input("Essay Topic", placeholder="e.g. Climate Change")
-    with col2: tone = st.selectbox("Tone", ["Academic", "Simple English", "Persuasive"])
+    with col1: topic = st.text_input("Essay Topic", placeholder="e.g. AI in Healthcare")
+    with col2: tone = st.selectbox("Tone", ["Academic", "Simple", "Persuasive"])
     
     if st.button("Generate Essay (1 Credit)", key="btn_essay"):
         if deduct_credit(user):
             with st.spinner("Writing..."):
-                prompt = f"Write a {tone} essay on '{topic}'. Include References at the end. No emojis."
+                prompt = f"Write a {tone} essay on '{topic}'. Include References. No emojis."
                 res = generate_ai_content(prompt)
                 st.session_state['essay_res'] = res
                 st.rerun()
     st.markdown("</div>", unsafe_allow_html=True)
-    
     if 'essay_res' in st.session_state:
         st.text_area("Result", st.session_state['essay_res'], height=300)
         st.download_button("💾 Download Word", create_doc(st.session_state['essay_res']), "essay.docx")
 
-# --- TAB 2: AI HUMANIZER (PARAPHRASER) ---
+# --- TAB 2 ---
 with tab2:
-    st.info("💡 Paste robotic AI text here, and we'll rewrite it to sound human.")
-    raw_text = st.text_area("Paste Text Here")
-    
-    if st.button("Humanize Text (1 Credit)", key="btn_human"):
-        if raw_text and deduct_credit(user):
+    st.info("Paste AI text, we make it human.")
+    raw = st.text_area("Paste Text")
+    if st.button("Humanize (1 Credit)", key="btn_human"):
+        if raw and deduct_credit(user):
             with st.spinner("Humanizing..."):
-                # Prompt Engineering for Human-like text
-                prompt = f"Rewrite the following text to sound natural, like a human student wrote it. Vary sentence structure and avoid jargon:\n\n{raw_text}"
-                res = generate_ai_content(prompt)
+                res = generate_ai_content(f"Rewrite naturally:\n{raw}")
                 st.session_state['human_res'] = res
                 st.rerun()
-    
     if 'human_res' in st.session_state:
-        st.success("✅ Humanized Output:")
         st.write(st.session_state['human_res'])
-        st.button("Copy Output") # Streamlit mein copy button native nahi hota, user select karke copy karega
 
-# --- TAB 3: EXAM QUIZ GENERATOR (UPDATED) ---
+# --- TAB 3 (UPDATED) ---
 with tab3:
     st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
-    st.subheader("❓ Exam Preparation Hub")
+    c1, c2 = st.columns([2,1])
+    with c1: q_topic = st.text_input("Quiz Topic")
+    with c2: num = st.slider("Questions", 5, 50, 10)
     
-    col1, col2 = st.columns([2, 1])
-    with col1:
-        quiz_topic = st.text_input("Enter Subject/Topic", placeholder="e.g. Biology - Photosynthesis")
-    with col2:
-        # Slider: 5 se lekar 50 tak select karne ki azadi
-        num_questions = st.slider("Number of MCQs", min_value=5, max_value=50, value=20, step=5)
-    
-    if st.button("🚀 Generate Quiz (1 Credit)", key="btn_quiz"):
-        if not quiz_topic:
-            st.error("Please enter a topic first.")
-        elif deduct_credit(user):
-            with st.spinner(f"Generating {num_questions} MCQs... (Thoda time lagega)"):
-                # Updated Prompt for 50 MCQs
-                prompt = (
-                    f"Create a comprehensive exam quiz with exactly {num_questions} Multiple Choice Questions (MCQs) on '{quiz_topic}'. "
-                    "Format each question clearly with 4 options (A, B, C, D). "
-                    "At the very end of the output, provide a separate 'Answer Key' list. "
-                    "Do not provide answers immediately after the question."
-                )
-                
-                try:
-                    res = generate_ai_content(prompt)
-                    st.session_state['quiz_res'] = res
-                    st.rerun()
-                except Exception as e:
-                    st.error(f"Error: {e}")
-        else:
-            st.error("Not enough credits!")
-
+    if st.button("Generate Quiz (1 Credit)", key="btn_quiz"):
+        if q_topic and deduct_credit(user):
+            with st.spinner("Creating..."):
+                prompt = f"Create {num} MCQs on '{q_topic}' with Answer Key at the end."
+                res = generate_ai_content(prompt)
+                st.session_state['quiz_res'] = res
+                st.rerun()
     st.markdown("</div>", unsafe_allow_html=True)
-
-    # Result Display
     if 'quiz_res' in st.session_state:
-        st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
-        st.markdown("### 📝 Your Practice Quiz")
         st.write(st.session_state['quiz_res'])
-        
-        # Download Quiz as Text File
-        st.download_button(
-            label="📥 Download Quiz (Text)",
-            data=st.session_state['quiz_res'],
-            file_name=f"Quiz_{num_questions}_MCQs.txt",
-            mime="text/plain"
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        st.download_button("Download Quiz", st.session_state['quiz_res'], "quiz.txt")
