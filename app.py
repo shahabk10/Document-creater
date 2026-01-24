@@ -33,7 +33,7 @@ anim_write = load_lottieurl("https://lottie.host/6e088720-6d87-4d8e-a226-f7f3299
 st.markdown("""
     <style>
     .stApp {
-        background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        background: linear-gradient(135deg, #0f0c36, #302b22, #24232e);
         color: white;
     }
     .glass-card {
@@ -209,3 +209,4 @@ with tab3:
     if 'quiz_res' in st.session_state:
         st.write(st.session_state['quiz_res'])
         st.download_button("Download Quiz", st.session_state['quiz_res'], "quiz.txt")
+
