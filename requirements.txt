@@ -1,4 +1,7 @@
 streamlit
 google-generativeai
-fpdf
 supabase
+fpdf
+streamlit-lottie
+requests
+python-docx
