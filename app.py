@@ -180,7 +180,7 @@ if not st.session_state['logged_in']:
                         "password": password,
                         "options": {
                             "data": {"full_name": email.split("@")[0]},
-                            "email_redirect_to": "https://quickassign-saas.streamlit.app" # Apna Link lagana
+                            "email_redirect_to": "https://assignment-ai-saas-zi7lxdczoqjgbnbhdqcgjy.streamlit.app/" # Apna Link lagana
                         }
                     })
                     
@@ -308,5 +308,6 @@ with tab3:
         st.write(st.session_state['quiz_res'])
         st.download_button("📥 Download Quiz (.txt)", st.session_state['quiz_res'], "quiz.txt", type="primary")
         st.markdown("</div>", unsafe_allow_html=True)
+
 
 
