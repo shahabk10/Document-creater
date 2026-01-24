@@ -246,7 +246,7 @@ with st.sidebar:
     whatsapp_url = f"https://wa.me/{my_whatsapp}?text={payment_msg.replace(' ', '%20')}"
 
     # HTML Pricing Card
-   st.markdown("""
+ st.markdown("""
     <style>
     /* 1. MAIN APP BACKGROUND */
     .stApp {
@@ -380,6 +380,7 @@ with tab3:
         st.write(st.session_state['quiz_res'])
         st.download_button("📥 Download Quiz (.txt)", st.session_state['quiz_res'], "quiz.txt", type="primary")
         st.markdown("</div>", unsafe_allow_html=True)
+
 
 
 
