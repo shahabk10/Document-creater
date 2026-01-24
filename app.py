@@ -184,7 +184,7 @@ if not st.session_state['logged_in']:
                     auth = supabase.auth.sign_up({
                         "email": email, "password": password,
                         "options": {"data": {"full_name": email.split("@")[0]}, 
-                        "email_redirect_to": "https://assignment-ai-saas-zi7lxdczoqjgbnbhdqcgjy.streamlit.app/"}
+                        "email_redirect_to": "https://quickassign-pro.streamlit.app/"}
                     })
                     if auth.user and not auth.session: st.success("✅ Email Sent!")
                     elif auth.user and auth.session:
@@ -220,7 +220,7 @@ with st.sidebar:
     
     # Pricing
     st.markdown("### 💎 Top-up Credits")
-    my_whatsapp = "923001234567"
+    my_whatsapp = "923119381116"
     payment_msg = f"Hello! Buy credits for: {user}"
     whatsapp_url = f"https://wa.me/{my_whatsapp}?text={payment_msg.replace(' ', '%20')}"
 
@@ -292,3 +292,4 @@ with tab3:
         st.write(st.session_state['res_quiz'])
         st.download_button("Download", st.session_state['res_quiz'], "quiz.txt")
     st.markdown("</div>", unsafe_allow_html=True)
+
