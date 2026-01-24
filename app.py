@@ -222,12 +222,52 @@ if not st.session_state['logged_in']:
 user = st.session_state['user_email']
 credits = init_user_credits(user)
 
+# --- SIDEBAR WITH PAYMENT ---
 with st.sidebar:
     if anim_brain: st_lottie(anim_brain, height=120, key="brain_anim")
+    
     st.markdown(f"### 👤 {user}")
     st.markdown(f"**Credits Left:** `{credits}`")
     st.progress(min(credits/10, 1.0))
+    
     st.markdown("---")
+    
+    # --- PAYMENT SECTION ---
+    st.markdown("### 💎 Get More Credits")
+    
+    # Apna WhatsApp Number Yahan Likhein (Country code ke sath, bina + ke)
+    # Example: 923001234567
+    my_whatsapp = "923119381116" 
+    
+    payment_msg = f"Hello! I want to buy credits for my account: {user}"
+    whatsapp_url = f"https://wa.me/{my_whatsapp}?text={payment_msg.replace(' ', '%20')}"
+    
+    st.markdown(f"""
+    <a href="{whatsapp_url}" target="_blank">
+        <button style="
+            width: 100%;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;">
+            Buy via WhatsApp 💬
+        </button>
+    </a>
+    <p style="font-size: 12px; margin-top: 5px; color: #aaa;">
+    Rs. 150 for 5
+    Rs. 250 for 20
+    Rs. 300 for 30
+    Rs. 400 for 40
+    Rs. 500 for 50 Credits (JazzCash/EasyPaisa)
+    </p>
+    """, unsafe_allow_html=True)
+    
+    st.markdown("---")
+    
     if st.button("🚪 Logout", use_container_width=True):
         st.session_state['logged_in'] = False
         st.rerun()
@@ -308,6 +348,7 @@ with tab3:
         st.write(st.session_state['quiz_res'])
         st.download_button("📥 Download Quiz (.txt)", st.session_state['quiz_res'], "quiz.txt", type="primary")
         st.markdown("</div>", unsafe_allow_html=True)
+
 
 
 
