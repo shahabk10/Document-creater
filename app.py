@@ -158,8 +158,7 @@ if not st.session_state['logged_in']:
         # Title aur Animation aik sath
         col_anim, col_title = st.columns([1, 3])
         with col_anim:
-            if anim_robot: st_lottie(anim_robot, height=120, key="login_anim")
-            else: st.markdown("# 🚀")
+           st.markdown("<h1 style='text-align: center;'>🚀</h1>", unsafe_allow_html=True)
         with col_title:
              st.markdown("<h1 style='margin-top: 20px;'>Student Portal</h1>", unsafe_allow_html=True)
         
@@ -282,3 +281,4 @@ with tab3:
         st.write(st.session_state['quiz_res'])
         st.download_button("📥 Download Quiz (.txt)", st.session_state['quiz_res'], "quiz.txt", type="primary")
         st.markdown("</div>", unsafe_allow_html=True)
+
